@@ -1,4 +1,4 @@
-# Publishes a Roomy release.
+# Publishes a Tidyshore release (formerly Roomy).
 # Files arrive on a branch named incoming/<version>, split into parts under GitHub's 100 MB file limit.
 # This job joins the parts, checks every file against checksums.json, creates the release, then deletes the branch.
 name: Publish release
@@ -43,7 +43,7 @@ jobs:
           set -euo pipefail
           V="$(cat payload/VERSION)"
           gh release delete "v$V" --yes --cleanup-tag 2>/dev/null || true
-          gh release create "v$V" --title "Roomy $V" --notes-file payload/NOTES.md --latest \
+          gh release create "v$V" --title "Tidyshore $V" --notes-file payload/NOTES.md --latest \
             $(ls payload/* | grep -v -e '/VERSION$' -e '/NOTES.md$')
       - name: Remove the upload branch
         if: success()
